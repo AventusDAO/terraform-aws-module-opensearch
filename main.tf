@@ -10,7 +10,7 @@ resource "aws_security_group" "this" {
   }
 }
 
-resource "aws_security_group_rule" "this" {
+resource "aws_security_group_rule" "ingress" {
   count = var.enabled && var.vpc_enabled && var.create_security_group ? length(var.security_groups) : 0
 
   description              = "Allow inbound traffic from Security Groups"
@@ -20,6 +20,17 @@ resource "aws_security_group_rule" "this" {
   protocol                 = "tcp"
   source_security_group_id = var.security_groups[count.index]
   security_group_id        = join("", aws_security_group.this.*.id)
+}
+
+resource "aws_security_group_rule" "egress" {
+  count             = var.enabled && var.vpc_enabled && var.create_security_group ? length(var.security_groups) : 0
+  description       = "Allow all egress traffic"
+  type              = "egress"
+  from_port         = 0
+  to_port           = 65535
+  protocol          = "tcp"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = join("", aws_security_group.this.*.id)
 }
 
 # https://github.com/terraform-providers/terraform-provider-aws/issues/5218
