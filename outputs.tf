@@ -17,3 +17,8 @@ output "domain_name" {
   value       = join("", aws_opensearch_domain.this.*.domain_name)
   description = "Name of the Elasticsearch domain"
 }
+
+output "domain_endpoint" {
+  value       = join("", aws_opensearch_domain.this.*.endpoint)
+  description = "Domain-specific endpoint used to submit index, search, and data upload requests"
+}
