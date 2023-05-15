@@ -1,3 +1,8 @@
+variable "enabled" {
+  description = "Controls if OpenSearch should be created (it affects almost all resources)"
+  type        = bool
+  default     = true
+}
 variable "name" {
   description = "OpenSearch cluster name"
   type        = string
@@ -45,6 +50,17 @@ variable "zone_awareness_enabled" {
   description = "Enable zone awareness for OpenSearch cluster"
 }
 
+variable "availability_zone_count" {
+  type        = number
+  default     = 2
+  description = "Number of Availability Zones for the domain to use."
+
+  validation {
+    condition     = contains([2, 3], var.availability_zone_count)
+    error_message = "The availibility zone count must be 2 or 3."
+  }
+}
+
 variable "engine_version" {
   type        = string
   default     = "OpenSearch_2.3"
@@ -81,10 +97,22 @@ variable "ebs_iops" {
   description = "The baseline input/output (I/O) performance of EBS volumes attached to data nodes. Applicable only for the Provisioned IOPS EBS volume type"
 }
 
+variable "ebs_throughput" {
+  type        = number
+  default     = null
+  description = "Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type. Valid values are between 125 and 1000."
+}
+
 variable "encrypt_at_rest_enabled" {
   type        = bool
   default     = true
   description = "Whether to enable encryption at rest"
+}
+
+variable "encrypt_at_rest_kms_key_id" {
+  type        = string
+  default     = ""
+  description = "The KMS key ID to encrypt the Elasticsearch domain with. If not specified, then it defaults to using the AWS/Elasticsearch service KMS key"
 }
 
 variable "advanced_options" {
@@ -103,4 +131,94 @@ variable "tags" {
   description = "A map of tags to add to all resources"
   type        = map(string)
   default     = {}
+}
+
+variable "create_iam_service_linked_role" {
+  type        = bool
+  default     = true
+  description = "Whether to create `AWSServiceRoleForAmazonOpenSearchService` service-linked role. Set it to `false` if you already have an OpenSearch cluster created in the AWS account and AWSServiceRoleForAmazonOpenSearchService already exists."
+}
+
+variable "dedicated_master_enabled" {
+  type        = bool
+  default     = false
+  description = "Indicates whether dedicated master nodes are enabled for the cluster"
+}
+
+variable "dedicated_master_count" {
+  type        = number
+  description = "Number of dedicated master nodes in the cluster"
+  default     = 0
+}
+
+variable "automated_snapshot_start_hour" {
+  type        = number
+  description = "Hour at which automated snapshots are taken, in UTC"
+  default     = 0
+}
+
+variable "log_publishing_index_enabled" {
+  type        = bool
+  default     = false
+  description = "Specifies whether log publishing option for INDEX_SLOW_LOGS is enabled or not"
+}
+
+variable "log_publishing_search_enabled" {
+  type        = bool
+  default     = false
+  description = "Specifies whether log publishing option for SEARCH_SLOW_LOGS is enabled or not"
+}
+
+variable "log_publishing_audit_enabled" {
+  type        = bool
+  default     = false
+  description = "Specifies whether log publishing option for AUDIT_LOGS is enabled or not"
+}
+
+variable "log_publishing_application_enabled" {
+  type        = bool
+  default     = false
+  description = "Specifies whether log publishing option for ES_APPLICATION_LOGS is enabled or not"
+}
+
+variable "auto_tune" {
+  type = object({
+    enabled             = bool
+    rollback_on_disable = string
+    starting_time       = string
+    cron_schedule       = string
+    duration            = number
+  })
+
+  default = {
+    enabled             = false
+    rollback_on_disable = "NO_ROLLBACK"
+    starting_time       = null
+    cron_schedule       = null
+    duration            = null
+  }
+
+  description = <<-EOT
+    This object represents the auto_tune configuration. It contains the following filed:
+    - enabled - Whether to enable autotune.
+    - rollback_on_disable - Whether to roll back to default Auto-Tune settings when disabling Auto-Tune.
+    - starting_time - Date and time at which to start the Auto-Tune maintenance schedule in RFC3339 format. Time should be in the future.
+    - cron_schedule - A cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
+    - duration - Autotune maintanance window duration time in hours.
+  EOT
+
+  validation {
+    condition     = var.auto_tune.enabled == false || var.auto_tune.cron_schedule != null
+    error_message = "Variable auto_tune.cron_schedule should be set if var.auto_tune.enabled == true."
+  }
+
+  validation {
+    condition     = var.auto_tune.enabled == false || var.auto_tune.duration != null
+    error_message = "Variable auto_tune.duration should be set if var.auto_tune.enabled == true."
+  }
+
+  validation {
+    condition     = contains(["DEFAULT_ROLLBACK", "NO_ROLLBACK"], var.auto_tune.rollback_on_disable)
+    error_message = "Variable auto_tune.rollback_on_disable valid values: DEFAULT_ROLLBACK or NO_ROLLBACK."
+  }
 }
