@@ -6,7 +6,7 @@ variable "name" {
 variable "enviroment" {
   description = "Environment name"
   type        = string
-  default     = ""
+  default     = null
 }
 
 variable "security_groups" {

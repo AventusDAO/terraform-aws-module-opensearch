@@ -1,7 +1,11 @@
+locals {
+  security_group_name = var.enviroment == null : "opensearch-${var.name}" ? "opensearch-${var.enviroment}-${var.name}"
+}
+
 resource "aws_security_group" "default" {
   count       = var.vpc_enabled && var.create_security_group ? 1 : 0
   vpc_id      = var.vpc_id
-  name        = module.this.id
+  name        = local.security_group_name
   description = "Allow inbound traffic from Security Groups and CIDRs. Allow all outbound traffic"
   tags        = var.tags
 
