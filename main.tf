@@ -19,12 +19,12 @@ resource "aws_security_group_rule" "this" {
   to_port                  = 65535
   protocol                 = "tcp"
   source_security_group_id = var.security_groups[count.index]
-  security_group_id        = join("", aws_security_group.default.*.id)
+  security_group_id        = join("", aws_security_group.this.*.id)
 }
 
 # https://github.com/terraform-providers/terraform-provider-aws/issues/5218
 resource "aws_iam_service_linked_role" "this" {
-  ccount = var.enabled && var.create_iam_service_linked_role ? 1 : 0
+  count = var.enabled && var.create_iam_service_linked_role ? 1 : 0
 
   aws_service_name = "es.amazonaws.com"
   description      = "AWSServiceRoleForAmazonOpenSearchService Service-Linked Role"

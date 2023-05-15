@@ -151,6 +151,12 @@ variable "dedicated_master_count" {
   default     = 0
 }
 
+variable "dedicated_master_type" {
+  type        = string
+  default     = "t3.medium.search"
+  description = "Instance type of the dedicated master nodes in the cluster"
+}
+
 variable "automated_snapshot_start_hour" {
   type        = number
   description = "Hour at which automated snapshots are taken, in UTC"
@@ -179,6 +185,30 @@ variable "log_publishing_application_enabled" {
   type        = bool
   default     = false
   description = "Specifies whether log publishing option for ES_APPLICATION_LOGS is enabled or not"
+}
+
+variable "log_publishing_index_cloudwatch_log_group_arn" {
+  type        = string
+  default     = ""
+  description = "ARN of the CloudWatch log group to which log for INDEX_SLOW_LOGS needs to be published"
+}
+
+variable "log_publishing_search_cloudwatch_log_group_arn" {
+  type        = string
+  default     = ""
+  description = "ARN of the CloudWatch log group to which log for SEARCH_SLOW_LOGS needs to be published"
+}
+
+variable "log_publishing_audit_cloudwatch_log_group_arn" {
+  type        = string
+  default     = ""
+  description = "ARN of the CloudWatch log group to which log for AUDIT_LOGS needs to be published"
+}
+
+variable "log_publishing_application_cloudwatch_log_group_arn" {
+  type        = string
+  default     = ""
+  description = "ARN of the CloudWatch log group to which log for ES_APPLICATION_LOGS needs to be published"
 }
 
 variable "auto_tune" {
