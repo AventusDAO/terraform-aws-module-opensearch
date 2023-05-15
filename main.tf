@@ -26,7 +26,7 @@ resource "aws_security_group_rule" "this" {
 resource "aws_iam_service_linked_role" "this" {
   count = var.enabled && var.create_iam_service_linked_role ? 1 : 0
 
-  aws_service_name = "es.amazonaws.com"
+  aws_service_name = "opensearchservice.amazonaws.com"
   description      = "AWSServiceRoleForAmazonOpenSearchService Service-Linked Role"
 }
 
@@ -48,6 +48,11 @@ resource "aws_opensearch_domain" "this" {
   encrypt_at_rest {
     enabled    = var.encrypt_at_rest_enabled
     kms_key_id = var.encrypt_at_rest_kms_key_id
+  }
+
+  domain_endpoint_options {
+    enforce_https       = var.domain_endpoint_options_enforce_https
+    tls_security_policy = var.domain_endpoint_options_tls_security_policy
   }
 
   cluster_config {

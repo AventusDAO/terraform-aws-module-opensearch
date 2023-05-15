@@ -115,6 +115,18 @@ variable "encrypt_at_rest_kms_key_id" {
   description = "The KMS key ID to encrypt the Elasticsearch domain with. If not specified, then it defaults to using the AWS/Elasticsearch service KMS key"
 }
 
+variable "domain_endpoint_options_enforce_https" {
+  type        = bool
+  default     = true
+  description = "Whether or not to require HTTPS"
+}
+
+variable "domain_endpoint_options_tls_security_policy" {
+  type        = string
+  default     = "Policy-Min-TLS-1-0-2019-07"
+  description = "The name of the TLS security policy that needs to be applied to the HTTPS endpoint"
+}
+
 variable "advanced_options" {
   type        = map(string)
   default     = {}
