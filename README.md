@@ -50,7 +50,7 @@ No modules.
 | <a name="input_enabled"></a> [enabled](#input\_enabled) | Controls if OpenSearch should be created (it affects almost all resources) | `bool` | `true` | no |
 | <a name="input_encrypt_at_rest_enabled"></a> [encrypt\_at\_rest\_enabled](#input\_encrypt\_at\_rest\_enabled) | Whether to enable encryption at rest | `bool` | `true` | no |
 | <a name="input_encrypt_at_rest_kms_key_id"></a> [encrypt\_at\_rest\_kms\_key\_id](#input\_encrypt\_at\_rest\_kms\_key\_id) | The KMS key ID to encrypt the Elasticsearch domain with. If not specified, then it defaults to using the AWS/Elasticsearch service KMS key | `string` | `""` | no |
-| <a name="input_engine_version"></a> [engine\_version](#input\_engine\_version) | Engine version of OpenSearch to deploy (\_e.g.\_ `OpenSearch_2.3` | `string` | `"OpenSearch_2.3"` | no |
+| <a name="input_engine_version"></a> [engine\_version](#input\_engine\_version) | Engine version of OpenSearch to deploy (\_e.g.\_ `OpenSearch_2.3`) | `string` | `"OpenSearch_2.3"` | no |
 | <a name="input_enviroment"></a> [enviroment](#input\_enviroment) | Environment name | `string` | `null` | no |
 | <a name="input_instance_count"></a> [instance\_count](#input\_instance\_count) | Number of data nodes in the cluster | `number` | `1` | no |
 | <a name="input_instance_type"></a> [instance\_type](#input\_instance\_type) | OpenSearch instance type for data nodes in the cluster | `string` | `"t3.medium.search"` | no |
