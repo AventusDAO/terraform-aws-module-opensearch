@@ -3,6 +3,7 @@ variable "enabled" {
   type        = bool
   default     = true
 }
+
 variable "name" {
   description = "OpenSearch cluster name"
   type        = string
@@ -64,7 +65,7 @@ variable "availability_zone_count" {
 variable "engine_version" {
   type        = string
   default     = "OpenSearch_2.3"
-  description = "Engine version of OpenSearch to deploy (_e.g._ `OpenSearch_2.3`"
+  description = "Engine version of OpenSearch to deploy (_e.g._ `OpenSearch_2.3`)"
 }
 
 variable "instance_type" {
