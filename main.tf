@@ -15,15 +15,26 @@ resource "aws_security_group_rule" "ingress" {
 
   description              = "Allow inbound traffic from Security Groups"
   type                     = "ingress"
-  from_port                = 0
-  to_port                  = 65535
+  from_port                = 443
+  to_port                  = 443
   protocol                 = "tcp"
   source_security_group_id = var.security_groups[count.index]
   security_group_id        = join("", aws_security_group.this.*.id)
 }
 
+resource "aws_security_group_rule" "ingress_cidr_blocks" {
+  count             = module.this.enabled && var.vpc_enabled && var.create_security_group && length(var.allowed_cidr_blocks) > 0 ? 1 : 0
+  description       = "Allow inbound traffic from CIDR blocks"
+  type              = "ingress"
+  from_port         = 443
+  to_port           = 443
+  protocol          = "tcp"
+  cidr_blocks       = var.allowed_cidr_blocks
+  security_group_id = join("", aws_security_group.default.*.id)
+}
+
 resource "aws_security_group_rule" "egress" {
-  count             = var.enabled && var.vpc_enabled && var.create_security_group ? length(var.security_groups) : 0
+  count             = var.enabled && var.vpc_enabled && var.create_security_group ? 1 : 0
   description       = "Allow all egress traffic"
   type              = "egress"
   from_port         = 0

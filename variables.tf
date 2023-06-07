@@ -27,6 +27,12 @@ variable "create_security_group" {
   description = "Whether to create a dedicated security group for the OpenSearch domain. Set it to `false` if you already have security groups that you want to attach to the domain and specify them in the `security_groups` variable."
 }
 
+variable "allowed_cidr_blocks" {
+  type        = list(string)
+  default     = []
+  description = "List of CIDR blocks to be allowed to connect to the cluster"
+}
+
 variable "vpc_id" {
   type        = string
   description = "VPC ID"
