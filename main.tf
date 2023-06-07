@@ -30,7 +30,7 @@ resource "aws_security_group_rule" "ingress_cidr_blocks" {
   to_port           = 443
   protocol          = "tcp"
   cidr_blocks       = var.allowed_cidr_blocks
-  security_group_id = join("", aws_security_group.default.*.id)
+  security_group_id = join("", aws_security_group.this.*.id)
 }
 
 resource "aws_security_group_rule" "egress" {
