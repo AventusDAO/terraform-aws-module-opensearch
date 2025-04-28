@@ -1,37 +1,14 @@
-name: Validate PR
+name: Check PR
 
 on:
   pull_request:
     branches:
-      - master
+      - main
 
 jobs:
-  validate:
-    name: Validate terraform
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out code
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 1
+  check:
+    uses: Aventus-Network-Services/shared-workflows/.github/workflows/check-workflow.yml@v5.9.0
 
-      - name: Run a Terraform fmt
-        run: terraform fmt -diff -check -recursive
-
-  terraform-docs:
-    name: Generate terraform docs
-    runs-on: ubuntu-latest
-    needs: [validate]
-    steps:
-    - uses: actions/checkout@v3
-      with:
-        ref: ${{ github.event.pull_request.head.ref }}
-
-    - name: Render terraform docs and push changes back to PR
-      uses: terraform-docs/gh-actions@main
-      with:
-        working-dir: .
-        output-file: README.md
-        output-method: inject
-        git-push: "true"
-        
+  terraform-docs-validate:
+    needs: [check]
+    uses: Aventus-Network-Services/shared-workflows/.github/workflows/terraform-docs-workflow.yml@v5.9.0
